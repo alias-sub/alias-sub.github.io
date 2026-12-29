@@ -8,6 +8,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://firestore.googleapis.com https://translate.googleapis.com">
 <meta name="theme-color" content="#111418">
 <title>Sổ từ - Alias Sub</title>
+<meta name="description" content="Xem, nghe và ôn các từ tiếng Anh đã lưu khi xem YouTube.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alias Sub">
+<meta property="og:url" content="https://alias-sub.github.io/">
+<meta property="og:title" content="Sổ từ tiếng Anh">
+<meta property="og:description" content="Xem, nghe và ôn các từ tiếng Anh đã lưu khi xem YouTube.">
+<meta property="og:image" content="https://alias-sub.github.io/anh-gioi-thieu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAONSURBVGhD5ZpNaNRAFMcjUi1KTdJkzWwVV71UPeilB71oi6gFEYsHkSLSo6BSERGpeBCRirRU/Kp4sHqQetFelF7UCioeKhSsINRDtRZkT+3CQntYGHlbdti8SWZnJmkM+IcfheTtzHtv3kymmRhGiOwMabdcb9B2yZjtkAnbJTRRlvocs10yZLveiVwuV499DJTjZLdZLvnMNfiPsVzve2Pj+t3YX5/MjNdlu2QO/zhNWC7pDRwN2yGnsXFagdL2OV8uG8dbwIZpxnS8VhZAGmtegulyKZlOtiPgZmQGbt+hv2Zm6Px8gT4eekrJhhxnExXTzZ43lpYp/mYUwGGsN2/fcXYxMAaTN9Y1fm/rfuw708lTXZx9ROYMyyF/Am5o8+HjJ+w309TUj9hLCUqIu6gLZLiWeq5c5X4XhVgD+Dr5DfvLKZ/PxzoKsQUgk/2K4hyFWAKAjEJmZbW4uEibd+zk2tEhlgAgo6p68PAR144OkQNQzX5FcY1C5ACuXb+BfWOCSf3q9Si+zAQPPNyeKpECgAxCJsMEDzUZG9yuCpECgDoOE2Re1U4H7QBUMqtiq4p2AC9ejmA/mOAetofdaZjGx79w9rJoBSDasJVKJXr3/iC9eavPR1//AC0Wi9icSXejpxWAaGXRFaxYuB8ZlAMQZT+qdEZBOQCZDZuudDZ6SgGINmyFQqFc57j2g/g9O4t/zqS60VMKQJR9lY5FiVAdBekAzpztxn0xqXYKiJIBo4Ttw5AKoNaGTWfyiRYDlY2eVAAXLl7CfTDpLn+AaDmGBx+2D0IqAFFHOtmvIBoF2cRIBRD0ngcEbyCwrSrPhp/jZsuS3V5IBRCUKajTKJuwClDr8PYOC8oW2wYhFQAApQKvCkHw98jRY5yNLgfaD7NVCRYL+CcJ24QhHUBa+b8CaGhrpg2Hti87uF8RUgGsOddCjZ+dibLqXhu1mpo4XzAQgPBMbG3nLq7xpIDEYX8wBpz+4YvVrO7fxzWcFHXD7Zw/1cCxGIzACL5RTX3PHq7hpKh7cpDzx4dDJmqeTlpbNtKV7zu4xpebFZPH6bqWrZw/Pt9c0muYZs6qdcgBkwnmAoxGEkDtm82bOD98PjneApyulk8p4bMCbJB6HO9y1UmxAXMh9sO+5QKOhX3Og5ZKyRvFxmkDnDc9bzP2nymt30uUvyTAZROmTCZDYIbXekYkxDR8G8EmLNJfdPFfqoj8gQIAAAAASUVORK5CYII=">
 <style>
 * { box-sizing: border-box; }
@@ -17,7 +27,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #00a844; outline-offset: 2px; }
 header { display: flex; align-items: center; gap: 12px; margin: 0 4px 14px; }
 header img { width: 42px; height: 42px; }
-h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+h1 { margin: 0; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
 #sum { margin: 2px 0 0; color: #5a636d; font-size: 14px; }
 #tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin: 0 4px 12px; color: #5a636d; font-size: 14px; }
 #tools.warn { padding: 10px 12px; border-radius: 8px; background: #fff6dc; color: #1b1f24; }
@@ -89,7 +99,7 @@ footer a { color: inherit; }
 <body>
 <header>
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAONSURBVGhD5ZpNaNRAFMcjUi1KTdJkzWwVV71UPeilB71oi6gFEYsHkSLSo6BSERGpeBCRirRU/Kp4sHqQetFelF7UCioeKhSsINRDtRZkT+3CQntYGHlbdti8SWZnJmkM+IcfheTtzHtv3kymmRhGiOwMabdcb9B2yZjtkAnbJTRRlvocs10yZLveiVwuV499DJTjZLdZLvnMNfiPsVzve2Pj+t3YX5/MjNdlu2QO/zhNWC7pDRwN2yGnsXFagdL2OV8uG8dbwIZpxnS8VhZAGmtegulyKZlOtiPgZmQGbt+hv2Zm6Px8gT4eekrJhhxnExXTzZ43lpYp/mYUwGGsN2/fcXYxMAaTN9Y1fm/rfuw708lTXZx9ROYMyyF/Am5o8+HjJ+w309TUj9hLCUqIu6gLZLiWeq5c5X4XhVgD+Dr5DfvLKZ/PxzoKsQUgk/2K4hyFWAKAjEJmZbW4uEibd+zk2tEhlgAgo6p68PAR144OkQNQzX5FcY1C5ACuXb+BfWOCSf3q9Si+zAQPPNyeKpECgAxCJsMEDzUZG9yuCpECgDoOE2Re1U4H7QBUMqtiq4p2AC9ejmA/mOAetofdaZjGx79w9rJoBSDasJVKJXr3/iC9eavPR1//AC0Wi9icSXejpxWAaGXRFaxYuB8ZlAMQZT+qdEZBOQCZDZuudDZ6SgGINmyFQqFc57j2g/g9O4t/zqS60VMKQJR9lY5FiVAdBekAzpztxn0xqXYKiJIBo4Ttw5AKoNaGTWfyiRYDlY2eVAAXLl7CfTDpLn+AaDmGBx+2D0IqAFFHOtmvIBoF2cRIBRD0ngcEbyCwrSrPhp/jZsuS3V5IBRCUKajTKJuwClDr8PYOC8oW2wYhFQAApQKvCkHw98jRY5yNLgfaD7NVCRYL+CcJ24QhHUBa+b8CaGhrpg2Hti87uF8RUgGsOddCjZ+dibLqXhu1mpo4XzAQgPBMbG3nLq7xpIDEYX8wBpz+4YvVrO7fxzWcFHXD7Zw/1cCxGIzACL5RTX3PHq7hpKh7cpDzx4dDJmqeTlpbNtKV7zu4xpebFZPH6bqWrZw/Pt9c0muYZs6qdcgBkwnmAoxGEkDtm82bOD98PjneApyulk8p4bMCbJB6HO9y1UmxAXMh9sO+5QKOhX3Og5ZKyRvFxmkDnDc9bzP2nymt30uUvyTAZROmTCZDYIbXekYkxDR8G8EmLNJfdPFfqoj8gQIAAAAASUVORK5CYII=" alt="">
-  <div><h1>Sổ từ</h1><p id="sum"></p></div>
+  <div><h1 id="name">Sổ từ</h1><p id="sum"></p></div>
 </header>
 <div id="tools" hidden><span id="hint"></span><label><input type="checkbox" id="hover" checked> Đọc khi rê chuột</label></div>
 <main id="list"></main>
@@ -303,6 +313,12 @@ footer a { color: inherit; }
     return r;
   }
 
+  // Tên do chủ sổ từ đặt, ví dụ "Sổ từ của Lan"
+  function setName(name) {
+    $('#name').textContent = name || 'Sổ từ';
+    document.title = (name || 'Sổ từ') + ' - Alias Sub';
+  }
+
   function render(words, updated) {
     stop();
     closeDict();
@@ -322,6 +338,7 @@ footer a { color: inherit; }
   }
   function clear() {
     closeDict();
+    setName('');
     $('#list').replaceChildren();
     $('#sum').textContent = '';
     $('#tools').hidden = true;
@@ -367,6 +384,7 @@ footer a { color: inherit; }
       }
       if (mine !== run) return;
       const words = parts.slice(0, total).flat();
+      setName(book.fields.name && book.fields.name.stringValue);
       render(words, book.fields.updated.timestampValue);
       shown = key;
       if (words.length) $('#msg').hidden = true;
