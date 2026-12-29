@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://firestore.googleapis.com https://translate.googleapis.com">
+<meta name="theme-color" content="#111418">
+<title>Sổ từ - Alias Sub</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAONSURBVGhD5ZpNaNRAFMcjUi1KTdJkzWwVV71UPeilB71oi6gFEYsHkSLSo6BSERGpeBCRirRU/Kp4sHqQetFelF7UCioeKhSsINRDtRZkT+3CQntYGHlbdti8SWZnJmkM+IcfheTtzHtv3kymmRhGiOwMabdcb9B2yZjtkAnbJTRRlvocs10yZLveiVwuV499DJTjZLdZLvnMNfiPsVzve2Pj+t3YX5/MjNdlu2QO/zhNWC7pDRwN2yGnsXFagdL2OV8uG8dbwIZpxnS8VhZAGmtegulyKZlOtiPgZmQGbt+hv2Zm6Px8gT4eekrJhhxnExXTzZ43lpYp/mYUwGGsN2/fcXYxMAaTN9Y1fm/rfuw708lTXZx9ROYMyyF/Am5o8+HjJ+w309TUj9hLCUqIu6gLZLiWeq5c5X4XhVgD+Dr5DfvLKZ/PxzoKsQUgk/2K4hyFWAKAjEJmZbW4uEibd+zk2tEhlgAgo6p68PAR144OkQNQzX5FcY1C5ACuXb+BfWOCSf3q9Si+zAQPPNyeKpECgAxCJsMEDzUZG9yuCpECgDoOE2Re1U4H7QBUMqtiq4p2AC9ejmA/mOAetofdaZjGx79w9rJoBSDasJVKJXr3/iC9eavPR1//AC0Wi9icSXejpxWAaGXRFaxYuB8ZlAMQZT+qdEZBOQCZDZuudDZ6SgGINmyFQqFc57j2g/g9O4t/zqS60VMKQJR9lY5FiVAdBekAzpztxn0xqXYKiJIBo4Ttw5AKoNaGTWfyiRYDlY2eVAAXLl7CfTDpLn+AaDmGBx+2D0IqAFFHOtmvIBoF2cRIBRD0ngcEbyCwrSrPhp/jZsuS3V5IBRCUKajTKJuwClDr8PYOC8oW2wYhFQAApQKvCkHw98jRY5yNLgfaD7NVCRYL+CcJ24QhHUBa+b8CaGhrpg2Hti87uF8RUgGsOddCjZ+dibLqXhu1mpo4XzAQgPBMbG3nLq7xpIDEYX8wBpz+4YvVrO7fxzWcFHXD7Zw/1cCxGIzACL5RTX3PHq7hpKh7cpDzx4dDJmqeTlpbNtKV7zu4xpebFZPH6bqWrZw/Pt9c0muYZs6qdcgBkwnmAoxGEkDtm82bOD98PjneApyulk8p4bMCbJB6HO9y1UmxAXMh9sO+5QKOhX3Og5ZKyRvFxmkDnDc9bzP2nymt30uUvyTAZROmTCZDYIbXekYkxDR8G8EmLNJfdPFfqoj8gQIAAAAASUVORK5CYII=">
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { max-width: 720px; margin: 0 auto; padding: 16px 12px 40px; font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #1b1f24; background: #f5f6f7; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #00a844; outline-offset: 2px; }
+header { display: flex; align-items: center; gap: 12px; margin: 0 4px 14px; }
+header img { width: 42px; height: 42px; }
+h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+#sum { margin: 2px 0 0; color: #5a636d; font-size: 14px; }
+#tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin: 0 4px 12px; color: #5a636d; font-size: 14px; }
+#tools.warn { padding: 10px 12px; border-radius: 8px; background: #fff6dc; color: #1b1f24; }
+#tools label { display: none; align-items: center; gap: 7px; color: #1b1f24; cursor: pointer; }
+#tools input { width: 17px; height: 17px; margin: 0; accent-color: #007a33; }
+.group { margin-bottom: 18px; background: #fff; border: 1px solid #e1e4e8; border-radius: 12px; overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+.head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #111418; color: #fff; }
+.head h2 { margin: 0; font-size: 16px; }
+.head span { font-size: 14px; color: #cfd5db; }
+.full .head span { color: #00e05a; font-weight: 600; }
+.row { padding: 12px 14px 14px; border-top: 1px solid #eceef0; }
+.head + .row { border-top: none; }
+.word-line { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+.word { min-width: 0; margin-left: -6px; padding: 3px 6px; border: none; border-radius: 6px; background: none; text-align: left; font-size: 21px; font-weight: 700; color: #007a33; overflow-wrap: anywhere; }
+.say { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%; background: #eaf7ef; color: #007a33; }
+.say svg { width: 18px; height: 18px; fill: currentColor; }
+.say.on, .word.open, .en .tap.open { background: #007a33; color: #fff; }
+.main { font-weight: 600; font-size: 17px; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.en { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tap { margin: 0 -2px; padding: 2px; border-radius: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.en mark { background: #c9f7da; color: inherit; }
+.tr { color: #5a636d; overflow-wrap: anywhere; }
+.src { display: inline-block; margin-top: 4px; padding: 4px 0; font-size: 13px; color: #6a737d; text-decoration: none; overflow-wrap: anywhere; }
+#msg { padding: 60px 16px; text-align: center; color: #5a636d; }
+#msg h2 { margin: 0 0 6px; color: #1b1f24; font-size: 20px; }
+#msg button { margin-top: 14px; padding: 10px 20px; border: none; border-radius: 8px; background: #007a33; color: #fff; font-weight: 600; }
+/* Khung nghĩa, giống trong extension */
+#dict { position: absolute; z-index: 5; width: min(370px, calc(100vw - 24px)); padding: 14px 44px 16px 50px; border-radius: 12px; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28); }
+#dict::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; z-index: -1; } /* lấp khe giữa từ và khung để đưa chuột vào không bị đóng */
+.d-close { position: absolute; top: 2px; right: 2px; width: 42px; height: 42px; padding: 0; border: none; background: none; font-size: 26px; line-height: 1; color: #6a737d; }
+.d-head { display: flex; align-items: center; gap: 8px; margin-left: -34px; }
+.d-hand { flex: none; width: 26px; font-size: 20px; line-height: 1; }
+.d-word { min-width: 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: #c62828; overflow-wrap: anywhere; }
+.d-main { margin-top: 4px; font-size: 21px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.d-alt { margin-top: 4px; color: #5f6368; font-size: 15px; }
+.d-alt:empty { display: none; }
+.d-link { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 16px; background: #e8f0fe; color: #1a73e8; font-size: 14px; font-weight: 600; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  #tools label { display: flex; }
+  .src:hover { text-decoration: underline; }
+  .word:hover, .en .tap:hover, .say:hover { background: #007a33; color: #fff; }
+  .d-link:hover { background: #d2e3fc; }
+}
+/* Máy tính, máy tính bảng nằm ngang: từ bên trái, câu bên phải như trang Sổ từ trong extension */
+@media (min-width: 760px) {
+  body { max-width: 980px; padding: 28px 20px 60px; }
+  header { gap: 14px; margin: 0 0 18px; }
+  header img { width: 52px; height: 52px; }
+  h1 { font-size: 26px; }
+  #sum { font-size: 16px; }
+  #tools { margin: 0 0 14px; font-size: 15px; }
+  .group { margin-bottom: 26px; contain-intrinsic-size: auto 1000px; }
+  .head { padding: 12px 18px; }
+  .head h2 { font-size: 17px; }
+  .row { display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding: 14px 18px; }
+  .word-line { min-height: 34px; }
+  .word { padding: 1px 6px; }
+  .line { margin-top: 3px; }
+  .en { flex: 0 1 auto; }
+  .say { width: 32px; height: 32px; }
+  .line .say { width: 26px; height: 26px; }
+  .line .say svg { width: 15px; height: 15px; }
+}
+footer { margin-top: 24px; text-align: center; font-size: 13px; color: #6a737d; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAONSURBVGhD5ZpNaNRAFMcjUi1KTdJkzWwVV71UPeilB71oi6gFEYsHkSLSo6BSERGpeBCRirRU/Kp4sHqQetFelF7UCioeKhSsINRDtRZkT+3CQntYGHlbdti8SWZnJmkM+IcfheTtzHtv3kymmRhGiOwMabdcb9B2yZjtkAnbJTRRlvocs10yZLveiVwuV499DJTjZLdZLvnMNfiPsVzve2Pj+t3YX5/MjNdlu2QO/zhNWC7pDRwN2yGnsXFagdL2OV8uG8dbwIZpxnS8VhZAGmtegulyKZlOtiPgZmQGbt+hv2Zm6Px8gT4eekrJhhxnExXTzZ43lpYp/mYUwGGsN2/fcXYxMAaTN9Y1fm/rfuw708lTXZx9ROYMyyF/Am5o8+HjJ+w309TUj9hLCUqIu6gLZLiWeq5c5X4XhVgD+Dr5DfvLKZ/PxzoKsQUgk/2K4hyFWAKAjEJmZbW4uEibd+zk2tEhlgAgo6p68PAR144OkQNQzX5FcY1C5ACuXb+BfWOCSf3q9Si+zAQPPNyeKpECgAxCJsMEDzUZG9yuCpECgDoOE2Re1U4H7QBUMqtiq4p2AC9ejmA/mOAetofdaZjGx79w9rJoBSDasJVKJXr3/iC9eavPR1//AC0Wi9icSXejpxWAaGXRFaxYuB8ZlAMQZT+qdEZBOQCZDZuudDZ6SgGINmyFQqFc57j2g/g9O4t/zqS60VMKQJR9lY5FiVAdBekAzpztxn0xqXYKiJIBo4Ttw5AKoNaGTWfyiRYDlY2eVAAXLl7CfTDpLn+AaDmGBx+2D0IqAFFHOtmvIBoF2cRIBRD0ngcEbyCwrSrPhp/jZsuS3V5IBRCUKajTKJuwClDr8PYOC8oW2wYhFQAApQKvCkHw98jRY5yNLgfaD7NVCRYL+CcJ24QhHUBa+b8CaGhrpg2Hti87uF8RUgGsOddCjZ+dibLqXhu1mpo4XzAQgPBMbG3nLq7xpIDEYX8wBpz+4YvVrO7fxzWcFHXD7Zw/1cCxGIzACL5RTX3PHq7hpKh7cpDzx4dDJmqeTlpbNtKV7zu4xpebFZPH6bqWrZw/Pt9c0muYZs6qdcgBkwnmAoxGEkDtm82bOD98PjneApyulk8p4bMCbJB6HO9y1UmxAXMh9sO+5QKOhX3Og5ZKyRvFxmkDnDc9bzP2nymt30uUvyTAZROmTCZDYIbXekYkxDR8G8EmLNJfdPFfqoj8gQIAAAAASUVORK5CYII=" alt="">
+  <div><h1>Sổ từ</h1><p id="sum"></p></div>
+</header>
+<div id="tools" hidden><span id="hint"></span><label><input type="checkbox" id="hover" checked> Đọc khi rê chuột</label></div>
+<main id="list"></main>
+<div id="msg" role="status"><p>Đang tải...</p></div>
+<div id="dict" role="dialog" aria-live="polite" aria-label="Nghĩa của từ" hidden>
+  <button class="d-close" aria-label="Đóng">×</button>
+  <div class="d-head"><span class="d-hand" aria-hidden="true">👉</span><span class="d-word"></span><button class="say d-speak" aria-label="Nghe phát âm"></button></div>
+  <div class="d-main"></div>
+  <div class="d-alt"></div>
+  <a class="d-link" target="_blank" rel="noopener">Mở Google Dịch ↗</a>
+</div>
+<footer>Tạo bằng <a href="https://chromewebstore.google.com/detail/bgjcdkeelbigbgdgnkengcbkpmbakdka">Alias Sub</a>, phụ đề song ngữ Anh Việt cho YouTube · <a href="https://hoanalias.github.io/alias-sub/">Quyền riêng tư</a></footer>
+<script>
+(() => {
+  'use strict';
+  const BOOKS = 'https://firestore.googleapis.com/v1/projects/alias-sub/databases/(default)/documents/books/';
+  const GROUP = 10;
+  const $ = (q) => document.querySelector(q);
+  const mk = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  // ---------- Đọc ----------
+  const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  // Trình duyệt chỉ cho phát tiếng sau khi người xem đã bấm vào trang ít nhất một lần
+  const canSound = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  const hasMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let playing = null; // { btn, u }: btn chỉ có khi đang đọc cả câu
+  function stop() { if (playing && playing.btn) playing.btn.classList.remove('on'); playing = null; }
+  function say(text, btn) {
+    if (!canSpeak) return;
+    const again = btn && playing && playing.btn === btn; // bấm lần nữa vào loa của câu đang đọc để dừng
+    stop();
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    if (again) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    const mine = playing = { btn, u };
+    if (btn) btn.classList.add('on');
+    u.onend = u.onerror = () => { if (playing === mine) stop(); };
+    speechSynthesis.speak(u);
+  }
+  function updateHint() {
+    $('#tools').classList.toggle('warn', !canSpeak);
+    $('#tools label').hidden = !canSpeak;
+    $('#hint').textContent = !canSpeak ? 'Trình duyệt này không đọc được. Hãy mở link bằng Chrome hoặc Safari để nghe phát âm. Bấm vào từ để xem nghĩa.'
+      : !hasMouse ? 'Chạm vào từ bất kỳ để nghe và xem nghĩa.'
+        : canSound() ? 'Rê chuột vào từ bất kỳ để nghe, bấm vào từ để xem nghĩa.'
+          : 'Bấm một lần vào trang này để bật tiếng, sau đó rê chuột vào từ bất kỳ để nghe.';
+  }
+  for (const ev of ['click', 'keyup']) document.addEventListener(ev, updateHint);
+  const SVG = 'http://www.w3.org/2000/svg';
+  function icon() {
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.appendChild(document.createElementNS(SVG, 'path')).setAttribute('d', 'M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-7.7v2.1a6 6 0 0 1 0 11.2v2.1a8 8 0 0 0 0-15.4z');
+    return svg;
+  }
+
+  // ---------- Hiện từ ----------
+  const entry = new WeakMap(); // phần tử chữ → { w: từ, m: nghĩa, a: nghĩa khác }
+  const bare = (s) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+
+  // Câu tiếng Anh: từ nào cũng nghe và bấm được, từ (hoặc cụm từ) đã lưu được tô nổi
+  function sentence(w) {
+    const p = mk('div', 'en');
+    let marked = false;
+    const same = (a, b) => bare(a).toLowerCase() === bare(b).toLowerCase();
+    const key = w.w.split(/\s+/);
+    const parts = w.s.split(/(\s+)/); // từ nằm ở vị trí chẵn, khoảng trắng ở vị trí lẻ
+    for (let i = 0; i < parts.length; i++) {
+      let part = parts[i];
+      const saved = i % 2 === 0 && key.every((k, n) => i + 2 * n < parts.length && same(parts[i + 2 * n], k));
+      if (saved && key.length > 1) {
+        part = parts.slice(i, i + 2 * key.length - 1).join('');
+        i += 2 * key.length - 2;
+      }
+      const word = bare(part);
+      if (!/\p{L}/u.test(word)) { p.append(part); continue; }
+      const at = part.indexOf(word);
+      const el = mk(saved && !marked ? 'mark' : 'span', 'tap', word);
+      if (saved) marked = true;
+      entry.set(el, saved ? w : { w: word });
+      p.append(part.slice(0, at), el, part.slice(at + word.length));
+    }
+    return p;
+  }
+
+  // ---------- Khung nghĩa ----------
+  const dict = $('#dict');
+  let current = null; // { el, d }
+  const cache = new Map();
+  async function translate(word) {
+    const key = word.toLowerCase();
+    if (cache.has(key)) return cache.get(key);
+    const j = await get('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&hl=vi&dt=t&dt=at&dj=1&q=' + encodeURIComponent(word));
+    const m = (j.sentences || []).map((s) => s.trans || '').join('').trim();
+    const seen = new Set([m.toLowerCase(), key]);
+    const a = [];
+    for (const t of j.alternative_translations || []) for (const x of t.alternative || []) {
+      const v = (x.word_postproc || '').trim();
+      if (v && !seen.has(v.toLowerCase())) { seen.add(v.toLowerCase()); a.push(v); }
+    }
+    const d = { m, a: a.slice(0, 5) };
+    cache.set(key, d);
+    return d;
+  }
+
+  function fillDict(d) {
+    $('.d-main').textContent = d.m || '(không có bản dịch)';
+    $('.d-alt').textContent = (d.a || []).length ? 'Nghĩa khác: ' + d.a.join(', ') : '';
+    // Đặt ngay trên từ; từ nằm sát mép trên màn hình, không đủ chỗ thì đặt xuống dưới
+    const r = current.el.getClientRects()[0] || current.el.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    dict.style.left = Math.max(12, Math.min(r.left + scrollX, vw - dict.offsetWidth - 12)) + 'px';
+    const h = dict.offsetHeight;
+    const above = r.top - 8 - h > 0;
+    dict.style.top = (above ? r.top - 8 - h : r.bottom + 8) + scrollY + 'px';
+  }
+
+  async function openDict(el) {
+    const d = entry.get(el);
+    closeDict();
+    const mine = current = { el, d };
+    el.classList.add('open');
+    say(d.w);
+    $('.d-word').textContent = d.w;
+    $('.d-link').href = 'https://translate.google.com/?sl=en&tl=vi&op=translate&text=' + encodeURIComponent(d.w);
+    dict.hidden = false;
+    if (d.m) { fillDict(d); return; }
+    fillDict({ m: 'Đang dịch…' });
+    let got;
+    try { got = await translate(d.w); } catch (e) { got = { m: 'Không dịch được, kiểm tra kết nối mạng.' }; }
+    if (current === mine) fillDict(got);
+  }
+  let leaveTimer = null;
+  const stopLeave = () => { clearTimeout(leaveTimer); leaveTimer = null; };
+  function closeDict() {
+    stopLeave();
+    if (current) current.el.classList.remove('open');
+    current = null;
+    dict.hidden = true;
+  }
+  $('.d-speak').appendChild(icon());
+  $('.d-speak').hidden = !canSpeak;
+  $('.d-speak').addEventListener('click', () => say($('.d-word').textContent));
+  $('.d-close').addEventListener('click', closeDict);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDict(); });
+
+  // ---------- Bấm, chạm, rê chuột ----------
+  const wordAt = (e) => (e.target.closest ? e.target.closest('.word, .tap') : null);
+  $('#list').addEventListener('click', (e) => { const el = wordAt(e); if (el) { clearTimeout(hoverTimer); openDict(el); } });
+  // Bấm ra ngoài thì đóng. Vuốt để cuộn trang không tính là bấm.
+  document.addEventListener('pointerup', (e) => { if (current && !dict.contains(e.target) && !wordAt(e)) closeDict(); });
+
+  let hoverOn = true, hoverTimer = null;
+  try { hoverOn = localStorage.getItem('hoverSpeak') !== '0'; } catch (e) { /* trình duyệt chặn lưu */ }
+  $('#hover').checked = hoverOn;
+  $('#hover').addEventListener('change', (e) => {
+    hoverOn = e.target.checked;
+    try { localStorage.setItem('hoverSpeak', hoverOn ? '1' : '0'); } catch (err) { /* trình duyệt chặn lưu */ }
+  });
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return; // ngón tay chạm thì đã có sự kiện bấm
+    const el = wordAt(e);
+    clearTimeout(hoverTimer);
+    // Đợi một chút để lướt chuột ngang qua không đọc loạn lên; đang đọc cả câu thì không cắt ngang
+    if (el && hoverOn && canSound() && !(playing && playing.btn) && !(current && current.el === el)) {
+      hoverTimer = setTimeout(() => say(entry.get(el).w), 250);
+    }
+    // Rê chuột ra khỏi khung nghĩa và từ vừa bấm thì khung tự đóng sau 0,1 giây
+    if (!current) return;
+    if (dict.contains(e.target) || el === current.el) stopLeave();
+    else if (!leaveTimer) leaveTimer = setTimeout(closeDict, 100);
+  });
+
+  function row(w) {
+    const r = mk('div', 'row');
+    const left = r.appendChild(mk('div')), right = r.appendChild(mk('div'));
+    const top = left.appendChild(mk('div', 'word-line'));
+    entry.set(top.appendChild(mk('button', 'word', w.w)), w);
+    if (canSpeak) {
+      const b = top.appendChild(mk('button', 'say'));
+      b.appendChild(icon());
+      b.setAttribute('aria-label', 'Nghe từ ' + w.w);
+      b.addEventListener('click', () => say(w.w));
+    }
+    if (w.m) left.appendChild(mk('div', 'main', w.m));
+    if (w.s) {
+      const line = right.appendChild(mk('div', 'line'));
+      line.appendChild(sentence(w));
+      if (canSpeak) {
+        const s = line.appendChild(mk('button', 'say'));
+        s.appendChild(icon());
+        s.setAttribute('aria-label', 'Nghe cả câu');
+        s.addEventListener('click', () => say(w.s, s));
+      }
+    }
+    if (w.t) right.appendChild(mk('div', 'tr', w.t));
+    if (/^[\w-]{11}$/.test(w.v)) {
+      const a = right.appendChild(mk('a', 'src', '▶ ' + (w.h || 'Xem lại trong video')));
+      a.href = 'https://www.youtube.com/watch?v=' + w.v + '&t=' + (parseInt(w.c, 10) || 0) + 's';
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    return r;
+  }
+
+  function render(words, updated) {
+    stop();
+    closeDict();
+    const box = document.createDocumentFragment();
+    for (let g = Math.ceil(words.length / GROUP) - 1; g >= 0; g--) {
+      const list = words.slice(g * GROUP, (g + 1) * GROUP).reverse();
+      const full = list.length === GROUP;
+      const sec = box.appendChild(mk('section', 'group' + (full ? ' full' : '')));
+      const head = sec.appendChild(mk('div', 'head'));
+      head.append(mk('h2', '', 'Nhóm ' + (g + 1)), mk('span', '', full ? '✓ Đủ 10 từ' : list.length + '/' + GROUP + ' từ'));
+      for (const w of list) sec.appendChild(row(w));
+    }
+    $('#list').replaceChildren(box);
+    $('#sum').textContent = words.length + ' từ · cập nhật ' + new Date(updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+    $('#tools').hidden = !words.length;
+    updateHint();
+  }
+  function clear() {
+    closeDict();
+    $('#list').replaceChildren();
+    $('#sum').textContent = '';
+    $('#tools').hidden = true;
+    shown = '';
+  }
+
+  function message(title, text, retry) {
+    const m = $('#msg');
+    m.replaceChildren(mk('h2', '', title), mk('p', '', text));
+    if (retry) m.appendChild(mk('button', '', 'Thử lại')).addEventListener('click', () => start());
+    m.hidden = false;
+  }
+
+  // ---------- Tải ----------
+  async function get(url) {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });
+    return res.json();
+  }
+
+  let shown = '';   // lần cập nhật đang hiện
+  let lastTry = 0;
+  let run = 0;
+  async function start(quiet) {
+    const id = location.hash.slice(1);
+    const mine = ++run;
+    lastTry = Date.now();
+    if (!/^[\w-]{10,22}$/.test(id)) {
+      clear();
+      message('Link chưa đầy đủ', 'Hãy sao chép lại toàn bộ link, hoặc quét lại mã QR.');
+      return;
+    }
+    try {
+      const book = await get(BOOKS + id);
+      if (mine !== run) return;
+      const key = id + book.fields.updated.timestampValue;
+      if (key === shown) { $('#msg').hidden = true; return; } // không có gì mới
+      const total = +book.fields.parts.integerValue;
+      const parts = [];
+      if (total) {
+        const docs = (await get(BOOKS + id + '/parts?pageSize=300')).documents || [];
+        for (const d of docs) parts[+d.name.split('/').pop()] = JSON.parse(d.fields.data.stringValue);
+      }
+      if (mine !== run) return;
+      const words = parts.slice(0, total).flat();
+      render(words, book.fields.updated.timestampValue);
+      shown = key;
+      if (words.length) $('#msg').hidden = true;
+      else message('Chưa có từ nào', 'Từ mới lưu sẽ hiện ở đây.');
+    } catch (e) {
+      if (mine !== run) return;
+      if (e.status === 404) {
+        clear();
+        message('Link này không còn xem được', 'Chủ Sổ từ đã tắt link, hoặc link bị sai. Hãy hỏi lại người gửi.');
+      } else if (!quiet || !shown) {
+        message('Không tải được Sổ từ', e.status === 429 ? 'Máy chủ đang quá tải, hãy thử lại sau.' : 'Hãy kiểm tra mạng rồi thử lại.', true);
+      }
+    }
+  }
+  // Quay lại trang sau ít nhất nửa phút thì tự xem có từ mới không
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastTry > 30000) start(true); });
+  addEventListener('hashchange', () => start());
+  start();
+})();
+</script>
+</body>
+</html>
